@@ -1,0 +1,23 @@
+{
+  "name": "cyclic-demo",
+  "tasks": [
+    {
+      "id": "schema-gen",
+      "cmd": "echo schema",
+      "deps": ["client-build"],
+      "estimatedSeconds": 5.0
+    },
+    {
+      "id": "server-build",
+      "cmd": "echo server",
+      "deps": ["schema-gen"],
+      "estimatedSeconds": 10.0
+    },
+    {
+      "id": "client-build",
+      "cmd": "echo client",
+      "deps": ["server-build"],
+      "estimatedSeconds": 7.0
+    }
+  ]
+}

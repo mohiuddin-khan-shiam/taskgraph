@@ -1,0 +1,13 @@
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+*.jar
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+out/
+local.properties

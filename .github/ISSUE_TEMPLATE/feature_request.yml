@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a new graph analysis metric, export format, or runner option.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case
+      placeholder: What build or workflow problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed design
+      placeholder: Describe the CLI flag, spec field, or output format.
+    validations:
+      required: true

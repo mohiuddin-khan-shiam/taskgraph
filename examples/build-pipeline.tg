@@ -1,0 +1,8 @@
+# Compact declarative taskgraph text format
+name: docs-site-pipeline
+
+install est=9.5 group=setup tags=cache,ci : npm ci
+lint deps=install est=4.0 group=verify tags=quality : npm run lint
+build deps=install est=18.0 group=build tags=site : npm run build
+linkcheck deps=build est=6.5 group=verify tags=qa : echo checking links
+publish deps=lint,linkcheck est=5.0 group=deploy tags=release : echo publishing site

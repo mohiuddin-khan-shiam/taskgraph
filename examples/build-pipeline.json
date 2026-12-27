@@ -1,0 +1,61 @@
+{
+  "name": "service-build-pipeline",
+  "tasks": [
+    {
+      "id": "fetch-deps",
+      "cmd": "gradle --no-daemon dependencies",
+      "deps": [],
+      "estimatedSeconds": 12.0,
+      "group": "prepare",
+      "tags": ["cache", "ci"]
+    },
+    {
+      "id": "codegen",
+      "cmd": "echo generating API models",
+      "deps": ["fetch-deps"],
+      "estimatedSeconds": 8.0,
+      "group": "prepare",
+      "tags": ["build"]
+    },
+    {
+      "id": "compile-api",
+      "cmd": "gradle --no-daemon :api:compileKotlin",
+      "deps": ["codegen"],
+      "estimatedSeconds": 24.0,
+      "group": "build",
+      "tags": ["kotlin"]
+    },
+    {
+      "id": "compile-worker",
+      "cmd": "gradle --no-daemon :worker:compileKotlin",
+      "deps": ["codegen"],
+      "estimatedSeconds": 16.0,
+      "group": "build",
+      "tags": ["kotlin"]
+    },
+    {
+      "id": "lint",
+      "cmd": "echo running static analysis",
+      "deps": ["codegen"],
+      "estimatedSeconds": 10.0,
+      "group": "verify",
+      "tags": ["quality"]
+    },
+    {
+      "id": "unit-tests",
+      "cmd": "gradle --no-daemon test",
+      "deps": ["compile-api", "compile-worker"],
+      "estimatedSeconds": 35.0,
+      "group": "verify",
+      "tags": ["test"]
+    },
+    {
+      "id": "package-release",
+      "cmd": "gradle --no-daemon distZip",
+      "deps": ["lint", "unit-tests"],
+      "estimatedSeconds": 15.0,
+      "group": "release",
+      "tags": ["artifact"]
+    }
+  ]
+}

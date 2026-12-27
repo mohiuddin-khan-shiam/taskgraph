@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a bug in graph parsing, cycle detection, critical path math, or export formatting.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Describe the unexpected result or exit code.
+    validations:
+      required: true
+  - type: textarea
+    id: graph
+    attributes:
+      label: Minimal graph spec
+      placeholder: Paste the JSON or .tg task graph that reproduces the issue.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Java / Gradle / OS versions
+      placeholder: e.g. Temurin 21.0.5, Gradle 8.10.2, Ubuntu 24.04
